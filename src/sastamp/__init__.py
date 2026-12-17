@@ -13,3 +13,7 @@ __all__ = [
 from .decorators import measure
 
 __all__.append("measure")
+
+from .concurrency import gather
+
+__all__.append("gather")
