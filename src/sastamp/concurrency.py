@@ -1,10 +1,25 @@
 import asyncio
+from inspect import isawaitable
 
 from .timer import start, since
 from .metrics import _record
 
 
 async def gather(*awaitables, return_exceptions=False):
+    loop = asyncio.get_running_loop()
+
+    for awaitable in awaitables:
+        if not isawaitable(awaitable):
+            raise TypeError(
+                "SaStamp gather requires awaitable objects"
+            )
+
+        if asyncio.isfuture(awaitable):
+            if awaitable.get_loop() is not loop:
+                raise ValueError(
+                    "Future belongs to a different event loop"
+                )
+
     overall = start()
 
     tasks = []
