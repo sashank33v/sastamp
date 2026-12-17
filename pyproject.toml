@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sastamp"
+version = "0.1.0"
+description = "Lightweight synchronous and asynchronous execution timing library"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "V Sai Sashank"}
+]
+dependencies = []
+
+keywords = [
+    "timing",
+    "asyncio",
+    "performance",
+    "latency",
+    "profiling",
+    "benchmarking"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
