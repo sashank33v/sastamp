@@ -25,7 +25,9 @@ Install from GitHub:
 
     pip install git+https://github.com/sashank33v/sastamp.git
 
-PyPI release is currently pending.
+Install from PyPI:
+
+    pip install sastamp
 
 ## Quick Start
 
