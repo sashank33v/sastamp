@@ -1,6 +1,7 @@
 import asyncio
 
 from .timer import start, since
+from .metrics import _record
 
 
 async def gather(*awaitables, return_exceptions=False):
@@ -26,6 +27,7 @@ async def gather(*awaitables, return_exceptions=False):
             status = "SUCCESS"
 
         statuses[task] = status
+        _record(name, "CONCURRENT", elapsed, status)
 
         print(f"{name} | {elapsed:.3f}s | {status}")
 

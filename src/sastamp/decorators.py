@@ -3,6 +3,7 @@ from functools import wraps
 from inspect import iscoroutinefunction
 
 from .timer import start, since
+from .metrics import _record
 
 
 def measure(func):
@@ -26,9 +27,11 @@ def measure(func):
                 raise
 
             finally:
+                elapsed = since(stamp)
+                _record(func.__name__, "ASYNC", elapsed, status)
                 print(
                     f"{func.__name__} | ASYNC | "
-                    f"{since(stamp):.3f}s | {status}"
+                    f"{elapsed:.3f}s | {status}"
                 )
 
         return async_wrapper
@@ -46,9 +49,11 @@ def measure(func):
             raise
 
         finally:
+            elapsed = since(stamp)
+            _record(func.__name__, "SYNC", elapsed, status)
             print(
                 f"{func.__name__} | SYNC | "
-                f"{since(stamp):.3f}s | {status}"
+                f"{elapsed:.3f}s | {status}"
             )
 
     return sync_wrapper

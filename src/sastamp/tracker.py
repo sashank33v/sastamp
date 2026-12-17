@@ -1,6 +1,7 @@
 import asyncio
 
 from .timer import start, since
+from .metrics import _record
 
 
 class _Tracker:
@@ -27,6 +28,8 @@ class _Tracker:
 
         else:
             self.status = "FAILED"
+
+        _record(self.name, self.mode, self.elapsed, self.status)
 
         print(
             f"{self.name} | {self.mode} | "

@@ -21,3 +21,6 @@ __all__.append("gather")
 from .tracker import track
 
 __all__.append("track")
+
+from .metrics import stats, bottlenecks, reset
+__all__.extend(["stats", "bottlenecks", "reset"])
