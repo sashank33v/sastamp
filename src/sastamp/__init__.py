@@ -9,3 +9,7 @@ __all__ = [
     "since",
     "execute"
 ]
+
+from .decorators import measure
+
+__all__.append("measure")
