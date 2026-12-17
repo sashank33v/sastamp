@@ -24,3 +24,7 @@ __all__.append("track")
 
 from .metrics import stats, bottlenecks, reset
 __all__.extend(["stats", "bottlenecks", "reset"])
+
+from .reporter import report, export_json
+
+__all__.extend(["report", "export_json"])
